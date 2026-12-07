@@ -46,12 +46,14 @@ class User extends Authenticatable
        // 'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-    public function role()
+public function role()
 {
     return $this->belongsTo(Role::class);
 }
-public function institucion()
+
+public function usuarioExterno()
 {
-    return $this->belongsTo(Institucion::class);
+    return $this->hasOne(UsuarioExterno::class, 'user_id');
+
 }
 }

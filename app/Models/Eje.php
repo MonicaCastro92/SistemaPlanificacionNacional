@@ -8,13 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class Eje extends Model
 {
     protected $fillable = [
+    'codigo',
     'nombre',
     'descripcion'
 ];
 public function objetivos()
 {
-    return $this->hasMany(ObjetivoPnd::class);
+    return $this->hasMany(ObjetivoNacional::class, 'idEje', 'id');
 }
-
     use HasFactory;
 }

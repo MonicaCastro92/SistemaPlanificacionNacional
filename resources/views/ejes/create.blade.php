@@ -1,21 +1,74 @@
-<x-app-layout>
-    <h1>Crear Eje</h1>
+@extends('layouts.app')
 
-    <a href="{{ route('ejes.index') }}">⬅️ Volver</a>
+@section('content')
 
-    <br><br>
+<div class="container-fluid">
+<div class="card shadow-sm">
 
-    <form action="{{ route('ejes.store') }}" method="POST">
-        @csrf
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Crear Eje</h4>
+    </div>
 
-        <label>Nombre:</label>
-        <input type="text" name="nombre" required>
-        <br><br>
+    <div class="card-body">
 
-        <label>Descripción:</label>
-        <textarea name="descripcion"></textarea>
-        <br><br>
+        <form action="{{ route('ejes.store') }}" method="POST">
 
-        <button type="submit">Guardar</button>
-    </form>
-</x-app-layout>
+            @csrf
+
+            <div class="mb-3">
+                <label class="form-label">Código</label>
+
+                <input
+                    type="text"
+                    name="codigo"
+                    class="form-control"
+                    placeholder="Ingrese el código del eje"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    class="form-control"
+                    placeholder="Ingrese el nombre del eje"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción</label>
+
+                <textarea
+                    name="descripcion"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Ingrese la descripción del eje"
+                ></textarea>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+
+                <a href="{{ route('ejes.index') }}"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Guardar Eje
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+</div>
+
+@endsection

@@ -1,20 +1,68 @@
-<x-app-layout>
-    <h1>Editar Eje</h1>
 
-    <a href="{{ route('ejes.index') }}">Volver</a>
+@extends('layouts.app')
 
-    <form action="{{ route('ejes.update', $eje->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+@section('content')
 
-        <label>Nombre:</label>
-        <input type="text" name="nombre" value="{{ $eje->nombre }}" required>
-        <br><br>
+<div class="container-fluid">
 
-        <label>Descripción:</label>
-        <textarea name="descripcion">{{ $eje->descripcion }}</textarea>
-        <br><br>
+    <div class="card shadow-sm">
 
-        <button type="submit">Actualizar</button>
-    </form>
-</x-app-layout>
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Editar Eje</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form action="{{ route('ejes.update', $eje->id) }}" method="POST">
+
+                @csrf
+                @method('PUT')
+
+                <div class="mb-3">
+                    <label class="form-label">Código</label>
+                    <input
+                        type="text"
+                        name="codigo"
+                        class="form-control"
+                        value="{{ old('codigo', $eje->codigo) }}"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Eje</label>
+                    <input
+                        type="text"
+                        name="nombre"
+                        class="form-control"
+                        value="{{ old('nombre', $eje->nombre) }}"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea
+                        name="descripcion"
+                        class="form-control"
+                        rows="4">{{ old('descripcion', $eje->descripcion) }}</textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a href="{{ route('ejes.index') }}" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Actualizar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection

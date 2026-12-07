@@ -67,6 +67,16 @@
                                value="{{ $user->email }}"
                                class="form-control">
                     </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nueva contraseña</label>
+                        <input type="password"
+                            name="password"
+                            class="form-control"
+                            minlength="8"
+                            placeholder="Dejar vacío para conservar la actual">
+                    </div>
+
+
 
                     <!-- ROL -->
                     <div class="col-md-6 mb-3">

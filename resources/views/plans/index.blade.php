@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('content')
@@ -12,10 +13,8 @@
         </a>
     </div>
 
-    <!-- 🔍 BUSCADOR -->
     <form method="GET" action="{{ route('plans.index') }}" class="mb-3">
         <div class="input-group">
-
             <input type="text"
                    name="buscar"
                    value="{{ request('buscar') }}"
@@ -25,12 +24,10 @@
             <button class="btn btn-outline-primary">
                 Buscar
             </button>
-
         </div>
     </form>
 
     <div class="card shadow-sm">
-
         <div class="card-body">
 
             <div class="table-responsive">
@@ -41,6 +38,11 @@
                         <tr>
                             <th>Nombre</th>
                             <th>Código</th>
+                            <th>Institución</th>
+                            <th>Creado por</th>
+                            <th>Eje</th>
+                            <th>Objetivo Nacional</th>
+                            <th>ODS</th>
                             <th>Estado</th>
                             <th>Fecha Inicio</th>
                             <th>Fecha Fin</th>
@@ -52,10 +54,36 @@
 
                         @forelse($plans as $plan)
                         <tr>
+
                             <td>{{ $plan->nombre }}</td>
+
                             <td>{{ $plan->id_plan }}</td>
+
+                            <td>
+                                {{ $plan->usuarioExterno?->institucion?->nombre ?? 'No disponible' }}
+                            </td>
+
+                            <td>
+                                {{ $plan->usuarioExterno?->user?->name ?? 'No disponible' }}
+                                {{ $plan->usuarioExterno?->user?->apellido ?? '' }}
+                            </td>
+
+                            <td>
+                                {{ $plan->eje?->nombre ?? 'No asignado' }}
+                            </td>
+
+                            <td>
+                                {{ $plan->objetivoNacional?->nombre ?? 'No asignado' }}
+                            </td>
+
+                            <td>
+                                {{ $plan->ods?->nombre ?? 'No asignado' }}
+                            </td>
+
                             <td>{{ $plan->estado }}</td>
+
                             <td>{{ $plan->fecha_inicio }}</td>
+
                             <td>{{ $plan->fecha_fin }}</td>
 
                             <td class="d-flex gap-2">
@@ -81,10 +109,11 @@
                             </td>
 
                         </tr>
+
                         @empty
 
                         <tr>
-                            <td colspan="6" class="text-center">
+                            <td colspan="11" class="text-center">
                                 No hay planes registrados
                             </td>
                         </tr>
@@ -96,9 +125,7 @@
                 </table>
 
             </div>
-
         </div>
-
     </div>
 
 </div>

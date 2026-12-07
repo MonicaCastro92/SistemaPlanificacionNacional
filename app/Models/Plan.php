@@ -15,12 +15,45 @@ class Plan extends Model
         'fecha_inicio',
         'fecha_fin',
         'estado',
-        'user_id'
+        'descripcion',
+        'idUsuarioExterno',
+        'idEje',
+        'idObjetivoNacional',
+        'idODS'
     ];
 
-    // 🔗 Relación: un plan pertenece a un usuario
-    public function user()
+    public function usuarioExterno()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(
+            UsuarioExterno::class,
+            'idUsuarioExterno',
+            'idUsuarioExterno'
+        );
     }
+    public function eje()
+{
+    return $this->belongsTo(Eje::class, 'idEje', 'id');
+}
+    public function user()
+{
+    return $this->belongsTo(User::class, 'user_id');
+}
+public function objetivoNacional()
+{
+    return $this->belongsTo(
+        ObjetivoNacional::class,
+        'idObjetivoNacional',
+        'id'
+    );
+}
+
+public function ods()
+{
+    return $this->belongsTo(
+        Ods::class,
+        'idODS',
+        'id'
+    );
+}
+
 }

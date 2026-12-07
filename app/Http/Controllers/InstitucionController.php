@@ -4,53 +4,79 @@ namespace App\Http\Controllers;
 
 use App\Models\Institucion;
 use Illuminate\Http\Request;
+use App\Models\Subsector;
 
 class InstitucionController extends Controller
 {
     // 📋 LISTAR
-    public function index()
-    {
-        $instituciones = Institucion::all();
-        return view('institucions.index', compact('instituciones'));
-    }
+   public function index()
+{
+    $institucions = Institucion::all();
+
+    return view('institucions.index', compact('institucions'));
+}
+
 
     // 📝 FORMULARIO CREAR
     public function create()
-    {
-        return view('institucions.create');
-    }
+{
+$subsectores = Subsector::all();
+
+return view('institucions.create', compact('subsectores'));
+
+}
 
     // 💾 GUARDAR
     public function store(Request $request)
-    {
+    {   
         $request->validate([
-            'codigo' => 'required',
-            'subsector' => 'required',
-            'nivel_gobierno' => 'required',
-            'estado' => 'required'
+        'codigo' => 'required',
+        'idSubsector' => 'required',
+        'nivel_gobierno' => 'required',
+        'estado' => 'required'
         ]);
 
-        Institucion::create($request->all());
 
-        return redirect()->route('institucions.index');
-    }
+        Institucion::create([
+            'codigo' => $request->codigo,
+            'idSubsector' => $request->idSubsector,
+            'nivel_gobierno' => $request->nivel_gobierno,
+            'estado' => $request->estado
+        ]);
+
+return redirect()->route('institucions.index');
+
+}
+
 
     // ✏️ FORMULARIO EDITAR
-    public function edit($id)
-    {
-        $institucion = Institucion::findOrFail($id);
-        return view('institucions.edit', compact('institucion'));
-    }
+ public function edit($id)
+{
+$institucion = Institucion::findOrFail($id);
+$subsectores = Subsector::all();
+
+return view('institucions.edit', compact('institucion', 'subsectores'));
+}
+
+
+
 
     // 🔄 ACTUALIZAR
-    public function update(Request $request, $id)
-    {
-        $institucion = Institucion::findOrFail($id);
+   public function update(Request $request, $id)
+{
+$institucion = Institucion::findOrFail($id);
+$institucion->update([
+    'codigo' => $request->codigo,
+    'idSubsector' => $request->idSubsector,
+    'nivel_gobierno' => $request->nivel_gobierno,
+    'estado' => $request->estado
+]);
 
-        $institucion->update($request->all());
+return redirect()->route('institucions.index');
 
-        return redirect()->route('institucions.index');
-    }
+
+}
+
 
     // 🗑️ ELIMINAR
     public function destroy($id)

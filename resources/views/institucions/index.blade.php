@@ -1,69 +1,136 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Listado de Instituciones
-        </h2>
-    </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
+@extends('layouts.app')
 
-                    <a href="{{ route('institucions.create') }}">
-                        ➕ Crear Institución
-                    </a>
+@section('content')
 
-                    <br><br>
+<div class="container-fluid">
 
-                    <table border="1" width="100%">
-                        <thead>
-                            <tr>
-                                <th>Código</th>
-                                <th>Subsector</th>
-                                <th>Nivel de Gobierno</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
+    <div class="card shadow-sm">
 
-                        <tbody>
-                            @forelse($instituciones as $institucion)
-                                <tr>
-                                    <td>{{ $institucion->codigo }}</td>
-                                    <td>{{ $institucion->subsector }}</td>
-                                    <td>{{ $institucion->nivel_gobierno }}</td>
-                                    <td>{{ $institucion->estado }}</td>
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
 
-                                    <td>
-                                        <!-- ✏️ EDITAR -->
-                                        <a href="{{ route('institucions.edit', $institucion->id) }}">
-                                            ✏️ Editar
-                                        </a>
+            <h4 class="mb-0">Listado de Instituciones</h4>
 
-                                        <br>
+            <a href="{{ route('institucions.create') }}" class="btn btn-light btn-sm">
+                Nueva Institución
+            </a>
 
-                                        <!-- 🗑️ ELIMINAR -->
-                                        <form action="{{ route('institucions.destroy', $institucion->id) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit" onclick="return confirm('¿Eliminar esta institución?')">
-                                                🗑️ Eliminar
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5">No hay instituciones registradas</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-
-                </div>
-            </div>
         </div>
+
+        <div class="card-body">
+
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Subsector</th>
+                            <th>Nivel de Gobierno</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @forelse ($institucions as $institucion)
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ $institucion->codigo }}</strong>
+                            </td>
+
+                            <td>
+                                {{ $institucion->subsector->nombre ?? 'Sin subsector' }}
+                            </td>
+
+                            <td>
+                                {{ $institucion->nivel_gobierno }}
+                            </td>
+
+                            <td>
+
+                                @if($institucion->estado == 'Activo')
+
+                                    <span class="badge bg-success-subtle text-success">
+                                        Activo
+                                    </span>
+
+                                @else
+
+                                    <span class="badge bg-danger-subtle text-danger">
+                                        Inactivo
+                                    </span>
+
+                                @endif
+
+                            </td>
+
+                            <td>
+
+                                <a href="{{ route('institucions.edit', $institucion->id) }}"
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                <form action="{{ route('institucions.destroy', $institucion->id) }}"
+                                      method="POST"
+                                      class="d-inline">
+
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            title="Eliminar"
+                                            onclick="return confirm('¿Está seguro de eliminar esta institución?')">
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        @empty
+
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                No existen instituciones registradas.
+                            </td>
+                        </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
     </div>
-</x-app-layout>
+
+</div>
+
+@endsection

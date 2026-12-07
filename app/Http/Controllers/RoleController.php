@@ -2,70 +2,82 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Role;
+use Illuminate\Http\Request;
 
 class RoleController extends Controller
 {
-     public function index(Request $request)
+    public function index(Request $request)
     {
-       $roles = Role::all();
-       $query = Role::query();
+        $query = Role::query();
 
-    if ($request->filled('buscar')) {
-        $query->where('nombre', 'like', '%' . $request->buscar . '%')
-              ->orWhere('descripcion', 'like', '%' . $request->buscar . '%');
+        if ($request->filled('buscar')) {
+            $query->where('nombre', 'like', '%' . $request->buscar . '%')
+                  ->orWhere('descripcion', 'like', '%' . $request->buscar . '%');
+        }
+
+        $roles = $query->get();
+
+        return view('roles.index', compact('roles'));
     }
 
-    $roles = $query->get();
 
-    return view('roles.index', compact('roles'));
-
-
-
-    }
-
-    public function create()
+    public function create(Request $request)
     {
-        return view('roles.create');
+        $roles = Role::all();
+
+        $rolSeleccionado = null;
+        $permisosSeleccionados = [];
+
+        if ($request->filled('role_id')) {
+
+            $rolSeleccionado = Role::find($request->role_id);
+
+            if ($rolSeleccionado && is_array($rolSeleccionado->permiso)) {
+                $permisosSeleccionados = $rolSeleccionado->permiso;
+            }
+        }
+
+        return view('roles.create', compact(
+            'roles',
+            'rolSeleccionado',
+            'permisosSeleccionados'
+        ));
     }
 
-    public function store(Request $request)//almacenar en la base de datos
+
+    public function store(Request $request)
     {
-         $request->validate([
-        'nombre' => 'required',
-        'descripcion' => 'nullable',
-        'permiso' => 'nullable',
-    ]);  
-    Role::create([
-        'nombre' => $request->nombre,
-        'descripcion' => $request->descripcion,
-        'permiso' => $request->permiso,
-    ]);
+        $request->validate([
+            'nombre' => 'required',
+            'descripcion' => 'nullable',
+            'permiso' => 'nullable|array',
+        ]);
 
-    return redirect()->route('roles.index');
+        Role::create([
+            'nombre' => $request->nombre,
+            'descripcion' => $request->descripcion,
+            'permiso' => $request->permiso ?? [],
+        ]);
+
+        return redirect()->route('roles.index');
     }
 
-    public function destroy($id)
-    {
-    $role = Role::findOrFail($id);
-    $role->delete();
-
-    return redirect()->route('roles.index');
-    }
 
     public function edit($id)
-{
-    $role = Role::findOrFail($id);
-    return view('roles.edit', compact('role'));
-}
+    {
+        $role = Role::findOrFail($id);
 
-public function update(Request $request, $id)
+        return view('roles.edit', compact('role'));
+    }
+
+
+   public function update(Request $request, $id)
 {
     $request->validate([
         'nombre' => 'required',
-        'descripcion' => 'nullable'
+        'descripcion' => 'nullable',
+        'permiso' => 'nullable|array',
     ]);
 
     $role = Role::findOrFail($id);
@@ -73,9 +85,33 @@ public function update(Request $request, $id)
     $role->update([
         'nombre' => $request->nombre,
         'descripcion' => $request->descripcion,
-        'permiso' => $request->permiso
+        'permiso' => $request->permiso ?? [],
     ]);
 
     return redirect()->route('roles.index');
+}   
+
+
+    public function destroy($id)
+    {
+        $role = Role::findOrFail($id);
+
+        $role->delete();
+
+        return redirect()->route('roles.index');
+    }
+    
+    public function permisos($id)
+{
+    $role = Role::findOrFail($id);
+
+    $permisosSeleccionados = is_array($role->permiso)
+        ? $role->permiso
+        : [];
+
+    return view('roles.permisos', compact(
+        'role',
+        'permisosSeleccionados'
+    ));
 }
 }

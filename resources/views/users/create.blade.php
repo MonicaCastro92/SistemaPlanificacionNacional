@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('content')
@@ -24,52 +25,98 @@
                     <!-- NOMBRE -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Nombre</label>
-                        <input type="text" name="name" class="form-control" required>
+                        <input type="text" name="name"
+                            class="form-control"
+                            value="{{ old('name') }}" required>
                     </div>
 
                     <!-- APELLIDO -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Apellido</label>
-                        <input type="text" name="apellido" class="form-control" required>
+                        <input type="text" name="apellido"
+                            class="form-control"
+                            value="{{ old('apellido') }}" required>
                     </div>
 
                     <!-- CÉDULA -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Cédula</label>
-                        <input type="text" name="cedula" class="form-control" required>
+                        <input type="text" name="cedula"
+                            class="form-control"
+                            value="{{ old('cedula') }}">
                     </div>
 
                     <!-- DIRECCIÓN -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Dirección</label>
-                        <input type="text" name="direccion" class="form-control" required>
+                        <input type="text" name="direccion"
+                            class="form-control"
+                            value="{{ old('direccion') }}">
                     </div>
 
                     <!-- EMAIL -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Email</label>
-                        <input type="email" name="email" class="form-control" required>
+                        <input type="email" name="email"
+                            class="form-control"
+                            value="{{ old('email') }}" required>
+                    </div>
+                    <!-- CONTRASEÑA -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" name="password"
+                            class="form-control"
+                            required minlength="8">
                     </div>
 
                     <!-- ROL -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Rol</label>
 
-                        <select name="role_id" class="form-select" required>
+                        <select name="role_id" id="role_id"
+                            class="form-select" required>
+
                             <option value="">Seleccione un rol</option>
+
                             @foreach($roles as $role)
-                                <option value="{{ $role->id }}">
+                                <option value="{{ $role->id }}"
+                                    data-nombre="{{ $role->nombre }}"
+                                    {{ old('role_id') == $role->id ? 'selected' : '' }}>
                                     {{ $role->nombre }}
                                 </option>
                             @endforeach
+
                         </select>
                     </div>
 
-                    <!-- CONTRASEÑA -->
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Contraseña</label>
-                        <input type="password" name="password" class="form-control" required>
+
+                    <!-- INSTITUCIÓN -->
+                    <div class="col-md-6 mb-3"
+                        id="institucion-container"
+                        style="display: none;">
+
+                        <label class="form-label">
+                            Institución a la que pertenece
+                        </label>
+
+                        <select name="idInstitucion"
+                            id="idInstitucion"
+                            class="form-select">
+
+                            <option value="">Seleccione una institución</option>
+
+                            @foreach($instituciones as $institucion)
+                                <option value="{{ $institucion->id }}"
+                                    {{ old('idInstitucion') == $institucion->id ? 'selected' : '' }}>
+                                    {{ $institucion->codigo }} -
+                                    {{ $institucion->nivel_gobierno }}
+                                </option>
+                            @endforeach
+
+                        </select>
                     </div>
+
+                    
 
                 </div>
 
@@ -93,5 +140,35 @@
     </div>
 
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const rol = document.getElementById('role_id');
+    const contenedor = document.getElementById('institucion-container');
+    const institucion = document.getElementById('idInstitucion');
+
+    function verificarRol() {
+
+        const opcion = rol.options[rol.selectedIndex];
+
+        const esExterno = opcion &&
+            opcion.dataset.nombre === 'Usuario Externo';
+
+        contenedor.style.display = esExterno ? 'block' : 'none';
+
+        institucion.required = esExterno;
+
+        if (!esExterno) {
+            institucion.value = '';
+        }
+    }
+
+    rol.addEventListener('change', verificarRol);
+
+    verificarRol();
+
+});
+</script>
 
 @endsection

@@ -14,6 +14,10 @@ class Role extends Model
         'descripcion',
         'permiso',
     ];
+
+    protected $casts = [
+    'permiso' => 'array',
+];
     public function users()
 {
     return $this->hasMany(User::class);

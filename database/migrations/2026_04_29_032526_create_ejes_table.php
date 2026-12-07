@@ -13,9 +13,10 @@ return new class extends Migration
     {
        Schema::create('ejes', function (Blueprint $table) {
         $table->id();
-        $table->string('nombre');
-        $table->text('descripcion')->nullable();
-        $table->timestamps();
+    $table->string('codigo');
+    $table->string('nombre');
+    $table->text('descripcion')->nullable();
+    $table->timestamps();
 });
     }
 

@@ -33,11 +33,7 @@
                         <input type="text" name="id_plan" class="form-control" required>
                     </div>
 
-                    <!-- ESTADO -->
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Estado</label>
-                        <input type="text" name="estado" class="form-control" required>
-                    </div>
+                    
 
                     <!-- FECHA INICIO -->
                     <div class="col-md-6 mb-3">
@@ -50,6 +46,51 @@
                         <label class="form-label">Fecha Fin</label>
                         <input type="date" name="fecha_fin" class="form-control">
                     </div>
+                    <!-- EJE -->
+<div class="col-md-6 mb-3">
+    <label class="form-label">Eje</label>
+
+    <select name="idEje" class="form-select" required>
+        <option value="">Seleccione un eje</option>
+
+        @foreach($ejes as $eje)
+            <option value="{{ $eje->id }}">
+                {{ $eje->nombre }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
+<!-- OBJETIVO NACIONAL -->
+<div class="col-md-6 mb-3">
+    <label class="form-label">Objetivo Nacional</label>
+
+    <select name="idObjetivoNacional" class="form-select" required>
+        <option value="">Seleccione un objetivo</option>
+
+        @foreach($objetivos as $objetivo)
+            <option value="{{ $objetivo->id }}">
+                {{ $objetivo->nombre }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
+<!-- ODS -->
+<div class="col-md-6 mb-3">
+    <label class="form-label">ODS</label>
+
+    <select name="idODS" class="form-select" required>
+        <option value="">Seleccione un ODS</option>
+
+        @foreach($ods as $item)
+            <option value="{{ $item->id }}">
+                {{ $item->nombre }}
+            </option>
+        @endforeach
+    </select>
+</div>
+                    
 
                 </div>
 
